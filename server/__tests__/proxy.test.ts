@@ -200,7 +200,7 @@ test('auth gate, thinking effort forwarding, and FIFO queue serialize concurrent
     assert.equal(Array.isArray(capturedBodies[2]['tools']), true);
     assert.equal(capturedBodies[2]['tool_choice'], 'auto');
     assert.equal(capturedBodies[2]['temperature'], 0.3);
-    assert.equal(capturedBodies[2]['max_tokens'], 4096);
+    assert.equal(capturedBodies[2]['max_tokens'], 8192);
   } finally {
     await srv.close();
   }

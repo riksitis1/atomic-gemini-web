@@ -185,12 +185,12 @@ export function createChatRouter(
     // Lock optimal temperatures server-side: 0.3 for tool/code accuracy, 0.6 for general chat.
     const temperature = hasTools ? 0.3 : 0.6;
 
-    const MAX_TOKENS_CAP = 4096;
+    const maxTokensCap = hasTools ? 8192 : 4096;
     const rawMaxTokens = req.body?.maxTokens;
     const maxTokens =
       typeof rawMaxTokens === 'number' && Number.isFinite(rawMaxTokens)
-        ? Math.min(MAX_TOKENS_CAP, Math.max(1, Math.floor(rawMaxTokens)))
-        : MAX_TOKENS_CAP;
+        ? Math.min(maxTokensCap, Math.max(1, Math.floor(rawMaxTokens)))
+        : maxTokensCap;
 
     const rawEffort = req.body?.thinkingEffort;
     const thinkingEffort: ThinkingEffort | undefined =
