@@ -8,8 +8,11 @@ import {
 } from './queue.js';
 
 export interface ChatMessageInput {
-  role: 'system' | 'user' | 'assistant';
-  content: string;
+  role: 'system' | 'user' | 'assistant' | 'tool';
+  content: string | null;
+  tool_calls?: unknown[];
+  tool_call_id?: string;
+  name?: string;
 }
 
 export type ThinkingEffort = 'off' | 'low' | 'medium' | 'high';
@@ -27,7 +30,7 @@ interface LlamaPropsResponse {
   };
 }
 
-const VALID_ROLES = new Set(['system', 'user', 'assistant']);
+const VALID_ROLES = new Set(['system', 'user', 'assistant', 'tool']);
 const VALID_EFFORTS = new Set<ThinkingEffort>(['off', 'low', 'medium', 'high']);
 
 export function parseChatMessages(raw: unknown): ChatMessageInput[] | null {
@@ -37,20 +40,41 @@ export function parseChatMessages(raw: unknown): ChatMessageInput[] | null {
 
   const parsed: ChatMessageInput[] = [];
   for (const item of raw) {
-    if (
-      typeof item !== 'object' ||
-      item === null ||
-      typeof (item as Record<string, unknown>).role !== 'string' ||
-      typeof (item as Record<string, unknown>).content !== 'string'
-    ) {
+    if (typeof item !== 'object' || item === null) {
       return null;
     }
-    const role = (item as Record<string, unknown>).role as string;
-    const content = (item as Record<string, unknown>).content as string;
-    if (!VALID_ROLES.has(role) || content.length > 100_000) {
+    const obj = item as Record<string, unknown>;
+    if (typeof obj.role !== 'string' || !VALID_ROLES.has(obj.role)) {
       return null;
     }
-    parsed.push({ role: role as ChatMessageInput['role'], content });
+    const role = obj.role as ChatMessageInput['role'];
+
+    if (obj.content !== null && typeof obj.content !== 'string') {
+      return null;
+    }
+    if (typeof obj.content === 'string' && obj.content.length > 200_000) {
+      return null;
+    }
+    if (obj.content === null && role !== 'assistant') {
+      return null;
+    }
+
+    const msg: ChatMessageInput = {
+      role,
+      content: obj.content as string | null
+    };
+
+    if (Array.isArray(obj.tool_calls)) {
+      msg.tool_calls = obj.tool_calls;
+    }
+    if (typeof obj.tool_call_id === 'string') {
+      msg.tool_call_id = obj.tool_call_id;
+    }
+    if (typeof obj.name === 'string') {
+      msg.name = obj.name;
+    }
+
+    parsed.push(msg);
   }
 
   return parsed;
@@ -212,6 +236,12 @@ export function createChatRouter(
       };
       if (maxTokens !== undefined) {
         upstreamBody.max_tokens = maxTokens;
+      }
+      if (Array.isArray(req.body?.tools) && req.body.tools.length > 0) {
+        upstreamBody.tools = req.body.tools;
+      }
+      if (req.body?.tool_choice !== undefined) {
+        upstreamBody.tool_choice = req.body.tool_choice;
       }
       if (thinkingEffort) {
         upstreamBody.reasoning_effort = thinkingEffort === 'off' ? 'none' : thinkingEffort;

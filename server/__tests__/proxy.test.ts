@@ -171,6 +171,29 @@ test('auth gate, thinking effort forwarding, and FIFO queue serialize concurrent
     assert.ok(r2.includes('"position":1'));
     assert.equal(capturedBodies[0]['reasoning_effort'], 'high');
     assert.equal(capturedBodies[1]['reasoning_effort'], 'none');
+
+    // 5. Tool-calling messages and tools array pass through cleanly
+    const toolRes = await fetch(`${srv.baseUrl}/api/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: cookieHeader },
+      body: JSON.stringify({
+        messages: [
+          { role: 'user', content: 'List files' },
+          {
+            role: 'assistant',
+            content: null,
+            tool_calls: [{ id: 'tc_1', type: 'function', function: { name: 'list_dir', arguments: '{}' } }]
+          },
+          { role: 'tool', tool_call_id: 'tc_1', content: 'package.json' }
+        ],
+        tools: [{ type: 'function', function: { name: 'list_dir', parameters: { type: 'object' } } }],
+        tool_choice: 'auto'
+      })
+    });
+    assert.equal(toolRes.status, 200);
+    await toolRes.text();
+    assert.equal(Array.isArray(capturedBodies[2]['tools']), true);
+    assert.equal(capturedBodies[2]['tool_choice'], 'auto');
   } finally {
     await srv.close();
   }
