@@ -1,7 +1,4 @@
 node_modules/
-desktop/node_modules/
-desktop/dist/
-desktop/release/
 dist/
 models/
 runtime/

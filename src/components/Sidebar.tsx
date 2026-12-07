@@ -1,5 +1,4 @@
 import {
-  Download,
   LogOut,
   MessageSquare,
   Moon,
@@ -105,15 +104,6 @@ export function Sidebar({
         </nav>
 
         <div className="sidebar-footer">
-          <a
-            className="sidebar-footer-btn"
-            href="https://github.com/riksitis1/atomic-gemini-web/releases/latest"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Download size={16} />
-            <span>Download Forge Code</span>
-          </a>
           <button type="button" className="sidebar-footer-btn" onClick={onOpenSettings}>
             <Settings size={16} />
             <span>Model &amp; system prompt</span>
