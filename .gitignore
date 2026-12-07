@@ -1,0 +1,11 @@
+node_modules/
+dist/
+models/
+runtime/
+logs/
+control-panel.json
+*.gguf
+.env
+.env.local
+*.log
+.DS_Store

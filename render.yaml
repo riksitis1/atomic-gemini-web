@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: atomic-gemini-web
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_PASSCODE
+        value: ""
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ATOMIC_BASE_URL
+        sync: false
+      - key: ATOMIC_MODEL_ID
+        value: huihui-qwen3.6-35b-a3b-claude-4.7-opus
+      - key: ATOMIC_API_KEY
+        value: not-needed
