@@ -168,6 +168,9 @@ function Start-LocalAi {
     '--parallel', '1',
     '--fit', 'on',
     '--flash-attn', 'auto',
+    '--sleep-idle-seconds', '300',
+    '--poll', '0',
+    '--prio', '-1',
     '--no-webui',
     '--jinja'
   )
@@ -194,7 +197,7 @@ $BtnOpenWeb.Add_Click({
 })
 
 $timer = New-Object System.Windows.Threading.DispatcherTimer
-$timer.Interval = [TimeSpan]::FromSeconds(2)
+$timer.Interval = [TimeSpan]::FromSeconds(5)
 $timer.Add_Tick({
   # 1. Check local llama-server status
   $engineOnline = $false

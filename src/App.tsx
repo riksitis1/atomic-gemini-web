@@ -78,8 +78,10 @@ export default function App() {
     if (!authenticated) return;
     void refreshModelStatus();
     const timer = window.setInterval(() => {
-      void refreshModelStatus();
-    }, 15_000);
+      if (!document.hidden) {
+        void refreshModelStatus();
+      }
+    }, 30_000);
     return () => window.clearInterval(timer);
   }, [authenticated, refreshModelStatus]);
 
