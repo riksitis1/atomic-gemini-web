@@ -172,6 +172,7 @@ export class AgentRunner {
           messages,
           stream: true,
           temperature: 0.3,
+          max_tokens: 4096,
           tools: allTools,
           tool_choice: 'auto'
         };

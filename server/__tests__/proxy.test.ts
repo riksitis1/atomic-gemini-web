@@ -152,6 +152,8 @@ test('auth gate, thinking effort forwarding, and FIFO queue serialize concurrent
         headers: { 'Content-Type': 'application/json', Cookie: cookieHeader },
         body: JSON.stringify({
           messages: [{ role: 'user', content: 'First' }],
+          temperature: 1.8,
+          maxTokens: 20000,
           thinkingEffort: 'high'
         })
       }).then((r) => r.text()),
@@ -170,7 +172,10 @@ test('auth gate, thinking effort forwarding, and FIFO queue serialize concurrent
     assert.ok(r2.includes('event: queue'));
     assert.ok(r2.includes('"position":1'));
     assert.equal(capturedBodies[0]['reasoning_effort'], 'high');
+    assert.equal(capturedBodies[0]['temperature'], 0.6);
+    assert.equal(capturedBodies[0]['max_tokens'], 4096);
     assert.equal(capturedBodies[1]['reasoning_effort'], 'none');
+    assert.equal(capturedBodies[1]['temperature'], 0.6);
 
     // 5. Tool-calling messages and tools array pass through cleanly
     const toolRes = await fetch(`${srv.baseUrl}/api/chat`, {
@@ -194,6 +199,8 @@ test('auth gate, thinking effort forwarding, and FIFO queue serialize concurrent
     await toolRes.text();
     assert.equal(Array.isArray(capturedBodies[2]['tools']), true);
     assert.equal(capturedBodies[2]['tool_choice'], 'auto');
+    assert.equal(capturedBodies[2]['temperature'], 0.3);
+    assert.equal(capturedBodies[2]['max_tokens'], 4096);
   } finally {
     await srv.close();
   }

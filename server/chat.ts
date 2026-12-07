@@ -181,17 +181,16 @@ export function createChatRouter(
       return;
     }
 
-    const rawTemp = req.body?.temperature;
-    const temperature =
-      typeof rawTemp === 'number' && Number.isFinite(rawTemp)
-        ? Math.min(2, Math.max(0, rawTemp))
-        : 0.7;
+    const hasTools = Array.isArray(req.body?.tools) && req.body.tools.length > 0;
+    // Lock optimal temperatures server-side: 0.3 for tool/code accuracy, 0.6 for general chat.
+    const temperature = hasTools ? 0.3 : 0.6;
 
+    const MAX_TOKENS_CAP = 4096;
     const rawMaxTokens = req.body?.maxTokens;
     const maxTokens =
       typeof rawMaxTokens === 'number' && Number.isFinite(rawMaxTokens)
-        ? Math.min(32768, Math.max(1, Math.floor(rawMaxTokens)))
-        : undefined;
+        ? Math.min(MAX_TOKENS_CAP, Math.max(1, Math.floor(rawMaxTokens)))
+        : MAX_TOKENS_CAP;
 
     const rawEffort = req.body?.thinkingEffort;
     const thinkingEffort: ThinkingEffort | undefined =
@@ -232,12 +231,10 @@ export function createChatRouter(
         model: config.atomicModelId,
         messages,
         stream: true,
-        temperature
+        temperature,
+        max_tokens: maxTokens
       };
-      if (maxTokens !== undefined) {
-        upstreamBody.max_tokens = maxTokens;
-      }
-      if (Array.isArray(req.body?.tools) && req.body.tools.length > 0) {
+      if (hasTools) {
         upstreamBody.tools = req.body.tools;
       }
       if (req.body?.tool_choice !== undefined) {

@@ -8,7 +8,7 @@ const STORAGE_SETTINGS_KEY = 'atomic_gemini_settings_v1';
 const DEFAULT_SETTINGS: ChatSettings = {
   systemPrompt:
     'You are a helpful, clear, and concise AI assistant running locally.',
-  temperature: 0.7,
+  temperature: 0.6,
   thinkingEffort: 'medium',
   theme: 'dark'
 };

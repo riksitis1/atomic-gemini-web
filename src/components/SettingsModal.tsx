@@ -11,14 +11,13 @@ interface SettingsModalProps {
 
 export function SettingsModal({ settings, modelId, onSave, onClose }: SettingsModalProps) {
   const [systemPrompt, setSystemPrompt] = useState(settings.systemPrompt);
-  const [temperature, setTemperature] = useState(settings.temperature);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     onSave({
       ...settings,
       systemPrompt,
-      temperature
+      temperature: 0.6
     });
     onClose();
   };
@@ -51,18 +50,8 @@ export function SettingsModal({ settings, modelId, onSave, onClose }: SettingsMo
           </div>
 
           <div className="field">
-            <label htmlFor="temp-range">
-              Temperature: <strong>{temperature.toFixed(2)}</strong>
-            </label>
-            <input
-              id="temp-range"
-              type="range"
-              min={0}
-              max={1.5}
-              step={0.05}
-              value={temperature}
-              onChange={(e) => setTemperature(Number(e.target.value))}
-            />
+            <label>Temperature</label>
+            <div className="readonly-chip">0.60 (Locked — Optimal for Qwen 3.6)</div>
           </div>
 
           <div className="modal-actions">
