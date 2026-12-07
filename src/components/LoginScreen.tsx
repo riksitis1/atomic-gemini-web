@@ -43,10 +43,10 @@ export function LoginScreen({ onSuccess }: LoginScreenProps) {
       <div className="login-card">
         <div className="login-brand">
           <GeminiSparkle size={36} />
-          <h1>Gemini Local</h1>
+          <h1>Notes</h1>
         </div>
         <p className="login-subtitle">
-          Enter your passcode to connect to your PC&apos;s local AI.
+          Enter your passcode to open your workspace.
         </p>
 
         <form onSubmit={handleSubmit} className="login-form">

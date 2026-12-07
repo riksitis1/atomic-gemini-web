@@ -503,7 +503,7 @@ textarea {
   font-size: clamp(28px, 4vw, 44px);
   font-weight: 500;
   line-height: 1.15;
-  background: linear-gradient(90deg, #4285f4, #9b72cb 50%, #d96570);
+  background: linear-gradient(90deg, #e3e3e3, #8e918f);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

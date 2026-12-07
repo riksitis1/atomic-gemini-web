@@ -29,10 +29,10 @@ interface ChatAreaProps {
 }
 
 const STARTER_PROMPTS = [
-  'Explain how Mixture-of-Experts models work in simple terms',
-  'Write a clean TypeScript debounce hook with unit tests',
-  'Brainstorm 5 unique weekend coding project ideas',
-  'Help me debug or optimize a tricky piece of code'
+  'Summarize key points from a topic',
+  'Draft a clean outline for a document',
+  'Review and simplify a code snippet',
+  'Break down a problem step by step'
 ];
 
 const EFFORT_OPTIONS: Array<{ value: ThinkingEffort; label: string }> = [
@@ -111,8 +111,8 @@ export function ChatArea({
             <Menu size={20} />
           </button>
           <div className="topbar-brand">
-            <span className="topbar-title">Gemini</span>
-            <span className="topbar-badge">Qwen 3.6 35B</span>
+            <span className="topbar-title">Notes</span>
+            <span className="topbar-badge">Workspace</span>
           </div>
         </div>
 
@@ -156,10 +156,8 @@ export function ChatArea({
           <div className="welcome-wrap">
             <div className="welcome-hero">
               <GeminiSparkle size={44} />
-              <h1 className="welcome-heading">Hello! How can I help today?</h1>
-              <p className="welcome-sub">
-                Hosted locally on PC &bull; <span>{modelLabel}</span>
-              </p>
+              <h1 className="welcome-heading">Workspace</h1>
+              <p className="welcome-sub">Private local session</p>
             </div>
 
             <div className="starter-grid">
@@ -202,7 +200,7 @@ export function ChatArea({
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Ask Gemini"
+            placeholder="Write a note or query..."
             aria-label="Prompt input"
           />
 
@@ -211,7 +209,7 @@ export function ChatArea({
               {supportsThinking && (
                 <div className="thinking-effort-bar" role="group" aria-label="Thinking effort">
                   <Brain size={14} className="thinking-effort-icon" />
-                  <span className="thinking-effort-label">Thinking</span>
+                  <span className="thinking-effort-label">Depth</span>
                   <div className="effort-segments">
                     {EFFORT_OPTIONS.map((opt) => (
                       <button
@@ -255,9 +253,7 @@ export function ChatArea({
             </div>
           </div>
         </div>
-        <p className="composer-footnote">
-          Powered by local PC AI &bull; Chats are saved privately in your browser
-        </p>
+        <p className="composer-footnote">Saved locally in this browser</p>
       </div>
     </main>
   );

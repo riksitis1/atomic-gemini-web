@@ -8,22 +8,19 @@ export function GeminiSparkle({ size = 24, spinning = false }: GeminiSparkleProp
     <svg
       width={size}
       height={size}
-      viewBox="0 0 28 28"
+      viewBox="0 0 24 24"
       fill="none"
+      stroke="#9aa0a6"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       className={spinning ? 'sparkle-spin' : undefined}
       aria-hidden="true"
     >
-      <defs>
-        <linearGradient id="gemini-grad" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#4285f4" />
-          <stop offset="50%" stopColor="#9b72cb" />
-          <stop offset="100%" stopColor="#d96570" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M14 2C14.7 8.4 19.6 13.3 26 14C19.6 14.7 14.7 19.6 14 26C13.3 19.6 8.4 14.7 2 14C8.4 13.3 13.3 8.4 14 2Z"
-        fill="url(#gemini-grad)"
-      />
+      <rect x="4" y="3" width="16" height="18" rx="2.5" />
+      <line x1="8" y1="8.5" x2="16" y2="8.5" />
+      <line x1="8" y1="12.5" x2="16" y2="12.5" />
+      <line x1="8" y1="16.5" x2="12.5" y2="16.5" />
     </svg>
   );
 }
