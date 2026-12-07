@@ -34,7 +34,6 @@ Write-Host "[*] Starting Qwen3.6 35B-A3B (Claude 4.7 Opus abliterated IQ4_XS) on
   --parallel 1 `
   --fit on `
   --flash-attn auto `
-  --sleep-idle-seconds 120 `
   --poll 0 `
   --prio -1 `
   --no-webui `

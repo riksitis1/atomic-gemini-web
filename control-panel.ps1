@@ -168,7 +168,6 @@ function Start-LocalAi {
     '--parallel', '1',
     '--fit', 'on',
     '--flash-attn', 'auto',
-    '--sleep-idle-seconds', '120',
     '--poll', '0',
     '--prio', '-1',
     '--no-webui',
@@ -203,13 +202,13 @@ $timer.Add_Tick({
   $engineOnline = $false
   $localBusy = $false
   try {
-    $m = Invoke-RestMethod 'http://127.0.0.1:1337/v1/models' -TimeoutSec 1 -ErrorAction Stop
-    if ($m.data.Count -gt 0) {
+    $h = Invoke-RestMethod 'http://127.0.0.1:1337/health' -TimeoutSec 2 -ErrorAction Stop
+    if ($h.status -eq 'ok') {
       $engineOnline = $true
       $TxtEngineStatus.Text = 'Online'
       $TxtEngineStatus.Foreground = '#81C995'
     } else {
-      $TxtEngineStatus.Text = 'Port 1337 (No Model)'
+      $TxtEngineStatus.Text = 'Loading...'
       $TxtEngineStatus.Foreground = '#FDD663'
     }
   } catch {
@@ -221,13 +220,6 @@ $timer.Add_Tick({
       $TxtEngineStatus.Text = 'Stopped'
       $TxtEngineStatus.Foreground = '#F28B82'
     }
-  }
-
-  if ($engineOnline) {
-    try {
-      $slots = Invoke-RestMethod 'http://127.0.0.1:1337/slots' -TimeoutSec 1 -ErrorAction Stop
-      if ($slots -and $slots[0].is_processing) { $localBusy = $true }
-    } catch {}
   }
 
   # 2. Check Cloudflare Tunnel URL from log

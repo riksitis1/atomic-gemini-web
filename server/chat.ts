@@ -120,6 +120,7 @@ export function createChatRouter(
   fetchImpl: typeof fetch = fetch
 ): Router {
   const router = Router();
+  let cachedSupportsThinking: boolean | null = null;
 
   router.get('/model/status', async (_req: Request, res: Response) => {
     try {
@@ -150,7 +151,10 @@ export function createChatRouter(
         ? payload.data.map((m) => m.id).filter((id): id is string => typeof id === 'string')
         : [];
       const modelMatched = availableModels.includes(config.atomicModelId);
-      const supportsThinking = await detectThinkingSupport(config, fetchImpl);
+      if (cachedSupportsThinking === null) {
+        cachedSupportsThinking = await detectThinkingSupport(config, fetchImpl);
+      }
+      const supportsThinking = cachedSupportsThinking;
 
       res.json({
         online: true,
