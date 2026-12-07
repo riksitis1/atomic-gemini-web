@@ -168,7 +168,7 @@ function Start-LocalAi {
     '--parallel', '1',
     '--fit', 'on',
     '--flash-attn', 'auto',
-    '--sleep-idle-seconds', '300',
+    '--sleep-idle-seconds', '120',
     '--poll', '0',
     '--prio', '-1',
     '--no-webui',
